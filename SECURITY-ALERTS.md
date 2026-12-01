@@ -4,9 +4,9 @@ This file is maintained automatically by SecurityBot. Each entry is a published 
 
 **For coding agents:** apply the patch step for each Open entry, run the tests, and commit the lockfile change. Don't edit this file by hand; SecurityBot marks entries Resolved once the repo no longer resolves an affected version.
 
-Last scan: 2026-11-30 (CST). Full scan: every lockfile and pinned Python requirement (including resolved transitive Python packages) checked against OSV.dev, the GitHub Advisory Database, NVD and the CISA KEV catalog (1810 entries).
+Last scan: 2026-12-01 (CST). Full scan: every lockfile and pinned Python requirement (including resolved transitive Python packages) checked against OSV.dev, the GitHub Advisory Database, NVD and the CISA KEV catalog (1810 entries).
 
-Open alerts: Critical 1, Moderate 1. On CISA known-exploited list: 0.
+Open alerts: Moderate 1. On CISA known-exploited list: 0.
 
 ## Quick fix summary
 
@@ -14,22 +14,9 @@ Lowest version that clears every open advisory for each installed package (upgra
 
 | Package | Installed | Upgrade to at least | File |
 |---|---|---|---|
-| cross-spawn (npm) | 7.0.6 | 7.1.0 | `package-lock.json` |
 | minimatch (npm) | 10.2.5 | 11.0.1 | `package-lock.json` |
 
 ## Open alerts
-
-### GHSA-ghv9-86vm-4v8m: cross-spawn (Critical)
-<!-- securitybot-id: GHSA-ghv9-86vm-4v8m|npm|cross-spawn -->
-- Status: Open
-- Advisory: [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
-- CVE: CVE-2026-137199
-- Severity: Critical
-- CISA known-exploited: No
-- Summary: cross-spawn: Command injection on Windows when spawning batch files
-- Package: `cross-spawn` (npm), transitive dependency
-- Affected versions: >= 7.0.0, < 7.1.0
-- Installed 7.0.6 at `node_modules/cross-spawn` in `package-lock.json` (transitive, via eslint 9.39.4). Fixed in 7.1.0. Patch: add `"overrides": {"cross-spawn": "^7.1.0"}` to the package.json next to each listed lockfile (merge into any existing `overrides` object), run `npm install`, and confirm with `npm ls cross-spawn` that every copy resolves to 7.1.0 or later; then run the tests and build.
 
 ### GHSA-g3hv-75wg-m249: minimatch (Moderate)
 <!-- securitybot-id: GHSA-g3hv-75wg-m249|npm|minimatch -->
@@ -44,6 +31,19 @@ Lowest version that clears every open advisory for each installed package (upgra
 - Installed 10.2.5 at `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` in `package-lock.json`. Fixed in 11.0.1. Patch: add `"overrides": {"minimatch": "^11.0.1"}` to the package.json next to each listed lockfile, run `npm install`, and confirm with `npm ls minimatch` that every copy resolves to 11.0.1 or later (or upgrade the parent packages once they ship a release that depends on a fixed minimatch); then run the tests and build, since this is a major-version jump for older copies. Copies older than 7.0.0 (such as 3.x) are outside the affected range; if a blanket override breaks a package that needs minimatch 3, scope the override to the parent package of each listed copy instead.
 
 ## Resolved
+
+### GHSA-ghv9-86vm-4v8m: cross-spawn (Critical)
+<!-- securitybot-id: GHSA-ghv9-86vm-4v8m|npm|cross-spawn -->
+- Status: Resolved (verified 2026-12-01 CST: the default branch no longer resolves an affected version; now resolves cross-spawn 7.1.2)
+- Advisory: [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
+- CVE: CVE-2026-137199
+- Severity: Critical
+- CISA known-exploited: No
+- Summary: cross-spawn: Command injection on Windows when spawning batch files
+- Package: `cross-spawn` (npm), transitive dependency
+- Affected versions: >= 7.0.0, < 7.1.0
+- Installed 7.0.6 at `node_modules/cross-spawn` in `package-lock.json` (transitive, via eslint 9.39.4). Fixed in 7.1.0. Patch: add `"overrides": {"cross-spawn": "^7.1.0"}` to the package.json next to each listed lockfile (merge into any existing `overrides` object), run `npm install`, and confirm with `npm ls cross-spawn` that every copy resolves to 7.1.0 or later; then run the tests and build.
+- Tracking issue: [#19](https://github.com/timothyryner/marketplace-hub/issues/19)
 
 ### GHSA-mfr8-8qww-v76h: next (High)
 <!-- securitybot-id: GHSA-mfr8-8qww-v76h|npm|next -->

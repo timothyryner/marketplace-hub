@@ -6,7 +6,7 @@ This file is maintained automatically by SecurityBot. Each entry is a published 
 
 Last scan: 2026-12-01 (CST). Full scan: every lockfile and pinned Python requirement (including resolved transitive Python packages) checked against OSV.dev, the GitHub Advisory Database, NVD and the CISA KEV catalog (1810 entries).
 
-Open alerts: Moderate 1. On CISA known-exploited list: 0.
+Open alerts: High 1, Moderate 1. On CISA known-exploited list: 0.
 
 ## Quick fix summary
 
@@ -14,9 +14,23 @@ Lowest version that clears every open advisory for each installed package (upgra
 
 | Package | Installed | Upgrade to at least | File |
 |---|---|---|---|
-| minimatch (npm) | 10.2.5 | 11.0.1 | `package-lock.json` |
+| ws (npm) | 8.22.0 | 8.23.0 | `package-lock.json` |
+| minimatch (npm) | 10.2.5 | 11.0.7 | `package-lock.json` |
 
 ## Open alerts
+
+### GHSA-37g9-w4hg-h9qr: ws (High)
+<!-- securitybot-id: GHSA-37g9-w4hg-h9qr|npm|ws -->
+- Status: Open
+- Advisory: [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)
+- CVE: CVE-2026-140009
+- Severity: High
+- CISA known-exploited: No
+- Summary: ws: Memory exhaustion DoS via unbounded automatic pong responses
+- Package: `ws` (npm), transitive dependency
+- Affected versions: >= 8.0.0, < 8.23.0
+- Installed 8.22.0 at `node_modules/ws` in `package-lock.json` (transitive, via @supabase/realtime-js 2.103.0, pulled in through @supabase/supabase-js). Fixed in 8.23.0. Patch: add `"overrides": {"ws": "^8.23.0"}` to `package.json` (merge into any existing `overrides` object), run `npm install`, and confirm with `npm ls ws` that every copy resolves to 8.23.0 or later; then run the tests and build.
+- Tracking issue: [#21](https://github.com/timothyryner/marketplace-hub/issues/21)
 
 ### GHSA-g3hv-75wg-m249: minimatch (Moderate)
 <!-- securitybot-id: GHSA-g3hv-75wg-m249|npm|minimatch -->
@@ -28,7 +42,7 @@ Lowest version that clears every open advisory for each installed package (upgra
 - Summary: minimatch has potential denial of service via globparts amplification
 - Package: `minimatch` (npm), transitive dependency
 - Affected versions: >= 7.0.0, < 11.0.1
-- Installed 10.2.5 at `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` in `package-lock.json`. Fixed in 11.0.1. Patch: add `"overrides": {"minimatch": "^11.0.1"}` to the package.json next to each listed lockfile, run `npm install`, and confirm with `npm ls minimatch` that every copy resolves to 11.0.1 or later (or upgrade the parent packages once they ship a release that depends on a fixed minimatch); then run the tests and build, since this is a major-version jump for older copies. Copies older than 7.0.0 (such as 3.x) are outside the affected range; if a blanket override breaks a package that needs minimatch 3, scope the override to the parent package of each listed copy instead.
+- Installed 10.2.5 at `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` in `package-lock.json`. Fixed in 11.0.1, but do not stop at 11.0.1–11.0.6: those versions are HIGH via [GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) (this repo is not currently in that range). Patch: add `"overrides": {"minimatch": "^11.0.7"}` to the package.json next to each listed lockfile, run `npm install`, and confirm with `npm ls minimatch` that every affected copy (>= 7.0.0) resolves to 11.0.7 or later (or upgrade the parent packages once they ship a release that depends on a fixed minimatch); then run the tests and build, since this is a major-version jump for older copies. Copies older than 7.0.0 (such as 3.x) are outside the affected range; if a blanket override breaks a package that needs minimatch 3, scope the override to the parent package of each listed copy instead.
 
 ## Resolved
 

@@ -15,7 +15,7 @@ Lowest version that clears every open advisory for each installed package (upgra
 | Package | Installed | Upgrade to at least | File |
 |---|---|---|---|
 | ws (npm) | 8.22.0 | 8.23.0 | `package-lock.json` |
-| minimatch (npm) | 10.2.5 | 11.0.7 | `package-lock.json` |
+| minimatch (npm) | 10.2.5 | 11.0.8 | `package-lock.json` |
 
 ## Open alerts
 
@@ -32,17 +32,17 @@ Lowest version that clears every open advisory for each installed package (upgra
 - Installed 8.22.0 at `node_modules/ws` in `package-lock.json` (transitive, via @supabase/realtime-js 2.103.0, pulled in through @supabase/supabase-js). Fixed in 8.23.0. Patch: add `"overrides": {"ws": "^8.23.0"}` to `package.json` (merge into any existing `overrides` object), run `npm install`, and confirm with `npm ls ws` that every copy resolves to 8.23.0 or later; then run the tests and build.
 - Tracking issue: [#21](https://github.com/timothyryner/marketplace-hub/issues/21)
 
-### GHSA-g3hv-75wg-m249: minimatch (Moderate)
+### minimatch (Moderate): 2 advisories
 <!-- securitybot-id: GHSA-g3hv-75wg-m249|npm|minimatch -->
+<!-- securitybot-id: GHSA-c859-jr93-m5j4|npm|minimatch -->
 - Status: Open
-- Advisory: [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)
-- CVE: CVE-2026-118764
-- Severity: Moderate
-- CISA known-exploited: No
-- Summary: minimatch has potential denial of service via globparts amplification
+- Advisories (both Moderate, none withdrawn, none on the CISA KEV list):
+  - [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) CVE-2026-118764 (CVSS 4.0 6.9): potential denial of service via globparts amplification. Affected `>= 7.0.0, < 11.0.1`. Fixed in 11.0.1.
+  - [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) CVE-2026-140006 (CVSS 3.1 5.4): minimatch.escape() output matches more or less than the literal input. Affected `>= 7.4.0, <= 11.0.7`. Fixed in 11.0.8.
 - Package: `minimatch` (npm), transitive dependency
-- Affected versions: >= 7.0.0, < 11.0.1
-- Installed 10.2.5 at `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` in `package-lock.json`. Fixed in 11.0.1, but do not stop at 11.0.1–11.0.6: those versions are HIGH via [GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) (this repo is not currently in that range). Patch: add `"overrides": {"minimatch": "^11.0.7"}` to the package.json next to each listed lockfile, run `npm install`, and confirm with `npm ls minimatch` that every affected copy (>= 7.0.0) resolves to 11.0.7 or later (or upgrade the parent packages once they ship a release that depends on a fixed minimatch); then run the tests and build, since this is a major-version jump for older copies. Copies older than 7.0.0 (such as 3.x) are outside the affected range; if a blanket override breaks a package that needs minimatch 3, scope the override to the parent package of each listed copy instead.
+- Installed 10.2.5 at `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` in `package-lock.json` (dev, via @typescript-eslint/typescript-estree 8.58.1). The hoisted 3.1.5 copy is outside every range above. [GHSA-hqmv-qgp3-jx75](https://github.com/advisories/GHSA-hqmv-qgp3-jx75) (CVE-2026-140007, Moderate, `>= 11.0.3, <= 11.0.7`) does not hit the installed copies. Do not stop at 11.0.1–11.0.7: 11.0.0–11.0.6 are High via [GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw), 11.0.3–11.0.7 are also Moderate via GHSA-hqmv-qgp3-jx75, and 11.0.7 is still Moderate via GHSA-c859-jr93-m5j4. Lowest version that clears both advisories: 11.0.8. Patch: add a nested override `"@typescript-eslint/typescript-estree": { "minimatch": "^11.0.8" }` in `package.json` (preferred, so the unaffected 3.1.5 copy is left alone). A top-level `"minimatch": "^11.0.8"` override is fine only if it does not break packages that need minimatch 3. Run `npm install`, and confirm with `npm ls minimatch` that the 10.2.5 copy resolves to 11.0.8 or later (or upgrade the parent package once it ships a release that depends on a fixed minimatch); then run the tests and build, since this is a major-version jump for the 10.x copy.
+- Tracking issue: [#22](https://github.com/timothyryner/marketplace-hub/issues/22)
+
 
 ## Resolved
 

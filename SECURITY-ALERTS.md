@@ -6,7 +6,7 @@ This file is maintained automatically by SecurityBot. Each entry is a published 
 
 Last scan: 2026-12-01 (CST). Full scan: every lockfile and pinned Python requirement (including resolved transitive Python packages) checked against OSV.dev, the GitHub Advisory Database, NVD and the CISA KEV catalog (1810 entries).
 
-Open alerts: High 1, Moderate 1. On CISA known-exploited list: 0.
+Open alerts: none. On CISA known-exploited list: 0.
 
 ## Quick fix summary
 
@@ -14,14 +14,16 @@ Lowest version that clears every open advisory for each installed package (upgra
 
 | Package | Installed | Upgrade to at least | File |
 |---|---|---|---|
-| ws (npm) | 8.22.0 | 8.23.0 | `package-lock.json` |
-| minimatch (npm) | 10.2.5 | 11.0.8 | `package-lock.json` |
 
 ## Open alerts
 
+
+
+## Resolved
+
 ### GHSA-37g9-w4hg-h9qr: ws (High)
 <!-- securitybot-id: GHSA-37g9-w4hg-h9qr|npm|ws -->
-- Status: Open
+- Status: Resolved (verified 2026-12-01 CST: the default branch no longer resolves an affected version; now resolves ws 8.23.1)
 - Advisory: [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)
 - CVE: CVE-2026-140009
 - Severity: High
@@ -35,16 +37,13 @@ Lowest version that clears every open advisory for each installed package (upgra
 ### minimatch (Moderate): 2 advisories
 <!-- securitybot-id: GHSA-g3hv-75wg-m249|npm|minimatch -->
 <!-- securitybot-id: GHSA-c859-jr93-m5j4|npm|minimatch -->
-- Status: Open
+- Status: Resolved (verified 2026-12-01 CST: the default branch no longer resolves an affected version; now resolves minimatch 3.1.5, 11.0.10)
 - Advisories (both Moderate, none withdrawn, none on the CISA KEV list):
   - [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) CVE-2026-118764 (CVSS 4.0 6.9): potential denial of service via globparts amplification. Affected `>= 7.0.0, < 11.0.1`. Fixed in 11.0.1.
   - [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) CVE-2026-140006 (CVSS 3.1 5.4): minimatch.escape() output matches more or less than the literal input. Affected `>= 7.4.0, <= 11.0.7`. Fixed in 11.0.8.
 - Package: `minimatch` (npm), transitive dependency
 - Installed 10.2.5 at `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` in `package-lock.json` (dev, via @typescript-eslint/typescript-estree 8.58.1). The hoisted 3.1.5 copy is outside every range above. [GHSA-hqmv-qgp3-jx75](https://github.com/advisories/GHSA-hqmv-qgp3-jx75) (CVE-2026-140007, Moderate, `>= 11.0.3, <= 11.0.7`) does not hit the installed copies. Do not stop at 11.0.1–11.0.7: 11.0.0–11.0.6 are High via [GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw), 11.0.3–11.0.7 are also Moderate via GHSA-hqmv-qgp3-jx75, and 11.0.7 is still Moderate via GHSA-c859-jr93-m5j4. Lowest version that clears both advisories: 11.0.8. Patch: add a nested override `"@typescript-eslint/typescript-estree": { "minimatch": "^11.0.8" }` in `package.json` (preferred, so the unaffected 3.1.5 copy is left alone). A top-level `"minimatch": "^11.0.8"` override is fine only if it does not break packages that need minimatch 3. Run `npm install`, and confirm with `npm ls minimatch` that the 10.2.5 copy resolves to 11.0.8 or later (or upgrade the parent package once it ships a release that depends on a fixed minimatch); then run the tests and build, since this is a major-version jump for the 10.x copy.
 - Tracking issue: [#22](https://github.com/timothyryner/marketplace-hub/issues/22)
-
-
-## Resolved
 
 ### GHSA-ghv9-86vm-4v8m: cross-spawn (Critical)
 <!-- securitybot-id: GHSA-ghv9-86vm-4v8m|npm|cross-spawn -->

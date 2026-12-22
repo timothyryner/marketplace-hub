@@ -21,6 +21,19 @@ Lowest version that clears every open advisory for each installed package (upgra
 
 ## Resolved
 
+### GHSA-mc5p-3gj7-h877: es-toolkit (High)
+<!-- securitybot-id: GHSA-mc5p-3gj7-h877|npm|es-toolkit -->
+- Status: Resolved (verified 2026-12-22 UTC: the default branch no longer resolves an affected version; now resolves es-toolkit 1.54.0)
+- Advisory: [GHSA-mc5p-3gj7-h877](https://github.com/advisories/GHSA-mc5p-3gj7-h877)
+- CVE: CVE-2026-144776
+- Severity: High
+- CISA known-exploited: No
+- Summary: es-toolkit `compat` `template` compiles attacker-controlled options into executable source (three injection sites)
+- Package: `es-toolkit` (npm), transitive dependency
+- Affected versions: >= 1.26.0, < 1.53.1
+- Installed 1.45.1 at `node_modules/es-toolkit` in `package-lock.json` (transitive, via recharts 3.8.1). Fixed in 1.53.1. Patch: Transitive dependency. Run `npm update es-toolkit`; if `npm ls es-toolkit` still shows 1.45.1, add `"overrides": {"es-toolkit": "^1.53.1"}` to `package.json` and run `npm install`. 1.53.1 is within recharts' `^1.39.3` range. `npm update es-toolkit` resolved 1.54.0.
+- Tracking issue: [#24](https://github.com/timothyryner/marketplace-hub/issues/24)
+
 ### GHSA-37g9-w4hg-h9qr: ws (High)
 <!-- securitybot-id: GHSA-37g9-w4hg-h9qr|npm|ws -->
 - Status: Resolved (verified 2026-12-01 CST: the default branch no longer resolves an affected version; now resolves ws 8.23.1)

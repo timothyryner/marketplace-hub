@@ -6,7 +6,7 @@ This file is maintained automatically by SecurityBot. Each entry is a published 
 
 Last scan: 2026-12-24 (CST). Full scan: every lockfile and pinned Python requirement (including resolved transitive Python packages) checked against OSV.dev, the GitHub Advisory Database, NVD and the CISA KEV catalog (1810 entries).
 
-Open alerts: High 5, Moderate 4. On CISA known-exploited list: 0.
+Open alerts: High 0, Moderate 1. On CISA known-exploited list: 0.
 
 ## Quick fix summary
 
@@ -14,114 +14,9 @@ Lowest version that clears every open advisory for each installed package (upgra
 
 | Package | Installed | Upgrade to at least | File |
 |---|---|---|---|
-| next (npm) | 16.4.5 | 16.5.2 | `package-lock.json` |
 | semver (npm) | 6.3.1, 7.7.4, 7.8.5 | 6.3.2 (6.x copies) / 7.8.6 (7.x copies) | `package-lock.json` |
 
 ## Open alerts
-
-### GHSA-4f2j-f7g9-g3gf: next (High)
-<!-- securitybot-id: GHSA-4f2j-f7g9-g3gf|npm|next -->
-- Status: Open
-- Advisory: [GHSA-4f2j-f7g9-g3gf](https://github.com/vercel/next.js/security/advisories/GHSA-4f2j-f7g9-g3gf) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
-- CVE: CVE-2026-154798
-- Severity: High
-- CISA known-exploited: No
-- Summary: Platform credential disclosure via Server Action redirect chains in Next.js App Router
-- Package: `next` (npm), direct dependency
-- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 13.0.0, <= 15.5.29
-- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
-- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
-
-### GHSA-rq6j-fh97-5944: next (High)
-<!-- securitybot-id: GHSA-rq6j-fh97-5944|npm|next -->
-- Status: Open
-- Advisory: [GHSA-rq6j-fh97-5944](https://github.com/vercel/next.js/security/advisories/GHSA-rq6j-fh97-5944) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
-- CVE: CVE-2026-154808
-- Severity: High
-- CISA known-exploited: No
-- Summary: Unsafe `distDir` exposes private build artifacts and Server Action encryption keys (requires an operator-configured build-output directory that overlaps a served static root; default `.next` is not affected)
-- Package: `next` (npm), direct dependency
-- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 15.0.0, <= 15.5.29
-- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
-- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
-
-### GHSA-88fg-wmqf-r2vf: next (High)
-<!-- securitybot-id: GHSA-88fg-wmqf-r2vf|npm|next -->
-- Status: Open
-- Advisory: [GHSA-88fg-wmqf-r2vf](https://github.com/vercel/next.js/security/advisories/GHSA-88fg-wmqf-r2vf) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
-- CVE: CVE-2026-154801
-- Severity: High
-- CISA known-exploited: No
-- Summary: Unauthenticated denial of service in Next.js automatic HEAD handling of streaming Route Handlers
-- Package: `next` (npm), direct dependency
-- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 15.5.0, <= 15.5.29
-- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
-- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
-
-### GHSA-8887-pcm3-cj28: next (High)
-<!-- securitybot-id: GHSA-8887-pcm3-cj28|npm|next -->
-- Status: Open
-- Advisory: [GHSA-8887-pcm3-cj28](https://github.com/vercel/next.js/security/advisories/GHSA-8887-pcm3-cj28) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
-- CVE: CVE-2026-154800
-- Severity: High
-- CISA known-exploited: No
-- Summary: Denial of service in Next.js Image Optimization via crafted TIFF image
-- Package: `next` (npm), direct dependency
-- Affected versions: next >= 15.5.0, <= 15.5.29; next >= 16.0.0, <= 16.5.1
-- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
-- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
-
-### GHSA-7v27-pfr2-q832: next (High)
-<!-- securitybot-id: GHSA-7v27-pfr2-q832|npm|next -->
-- Status: Open
-- Advisory: [GHSA-7v27-pfr2-q832](https://github.com/vercel/next.js/security/advisories/GHSA-7v27-pfr2-q832) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
-- CVE: CVE-2026-154799
-- Severity: High
-- CISA known-exploited: No
-- Summary: Denial of service in self-hosted Next.js Image Optimization via extreme-aspect-ratio PNG images
-- Package: `next` (npm), direct dependency
-- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 15.5.0, <= 15.5.29
-- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
-- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
-
-### GHSA-v7pf-f7p7-pj9g: next (Moderate)
-<!-- securitybot-id: GHSA-v7pf-f7p7-pj9g|npm|next -->
-- Status: Open
-- Advisory: [GHSA-v7pf-f7p7-pj9g](https://github.com/vercel/next.js/security/advisories/GHSA-v7pf-f7p7-pj9g) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
-- CVE: CVE-2026-154810
-- Severity: Moderate
-- CISA known-exploited: No
-- Summary: Cross-site scripting via cross-origin link prefetch in Next.js App Router
-- Package: `next` (npm), direct dependency
-- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 15.2.1, <= 15.5.29
-- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
-- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
-
-### GHSA-v3w4-h9c5-whmh: next (Moderate)
-<!-- securitybot-id: GHSA-v3w4-h9c5-whmh|npm|next -->
-- Status: Open
-- Advisory: [GHSA-v3w4-h9c5-whmh](https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
-- CVE: CVE-2026-154809
-- Severity: Moderate
-- CISA known-exploited: No
-- Summary: Authorization bypass in Next.js middleware (proxy) via duplicate query parameters (Next.js now states Proxy is not an authorization boundary)
-- Package: `next` (npm), direct dependency
-- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 15.5.0, <= 15.5.29
-- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
-- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
-
-### GHSA-ccxq-p9j9-rxm5: next (Moderate)
-<!-- securitybot-id: GHSA-ccxq-p9j9-rxm5|npm|next -->
-- Status: Open
-- Advisory: [GHSA-ccxq-p9j9-rxm5](https://github.com/vercel/next.js/security/advisories/GHSA-ccxq-p9j9-rxm5) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
-- CVE: CVE-2026-154807
-- Severity: Moderate
-- CISA known-exploited: No
-- Summary: Turbopack font fetching trusts compromised certificate authorities
-- Package: `next` (npm), direct dependency
-- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 15.0.0, <= 15.5.29
-- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
-- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
 
 ### GHSA-rfgr-cjwv-66j6: semver (Moderate)
 <!-- securitybot-id: GHSA-rfgr-cjwv-66j6|npm|semver -->
@@ -136,6 +31,110 @@ Lowest version that clears every open advisory for each installed package (upgra
 - Installed 6.3.1 at `node_modules/semver` (dev); 7.7.4 at `node_modules/@typescript-eslint/typescript-estree/node_modules/semver` and `node_modules/is-bun-module/node_modules/semver` (dev); 7.8.5 at `node_modules/sharp/node_modules/semver`. Fixed in 5.7.3 / 6.3.2 / 7.8.6. Patch: add npm overrides in `package.json`: `"semver@6": "^6.3.2", "semver@7": "^7.8.6"` (merge into any existing `overrides`; keep any existing nested semver overrides), then run `npm install` and confirm with `npm ls semver` that every 6.x copy is >= 6.3.2 and every 7.x copy is >= 7.8.6. Then run the tests and build.
 
 ## Resolved
+
+### GHSA-4f2j-f7g9-g3gf: next (High)
+<!-- securitybot-id: GHSA-4f2j-f7g9-g3gf|npm|next -->
+- Status: Resolved (verified 2026-12-24 CST: the default branch no longer resolves an affected version; now resolves next 16.5.3)
+- Advisory: [GHSA-4f2j-f7g9-g3gf](https://github.com/vercel/next.js/security/advisories/GHSA-4f2j-f7g9-g3gf) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
+- CVE: CVE-2026-154798
+- Severity: High
+- CISA known-exploited: No
+- Summary: Platform credential disclosure via Server Action redirect chains in Next.js App Router
+- Package: `next` (npm), direct dependency
+- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 13.0.0, <= 15.5.29
+- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
+- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
+
+### GHSA-rq6j-fh97-5944: next (High)
+<!-- securitybot-id: GHSA-rq6j-fh97-5944|npm|next -->
+- Status: Resolved (verified 2026-12-24 CST: the default branch no longer resolves an affected version; now resolves next 16.5.3)
+- Advisory: [GHSA-rq6j-fh97-5944](https://github.com/vercel/next.js/security/advisories/GHSA-rq6j-fh97-5944) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
+- CVE: CVE-2026-154808
+- Severity: High
+- CISA known-exploited: No
+- Summary: Unsafe `distDir` exposes private build artifacts and Server Action encryption keys (requires an operator-configured build-output directory that overlaps a served static root; default `.next` is not affected)
+- Package: `next` (npm), direct dependency
+- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 15.0.0, <= 15.5.29
+- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
+- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
+
+### GHSA-88fg-wmqf-r2vf: next (High)
+<!-- securitybot-id: GHSA-88fg-wmqf-r2vf|npm|next -->
+- Status: Resolved (verified 2026-12-24 CST: the default branch no longer resolves an affected version; now resolves next 16.5.3)
+- Advisory: [GHSA-88fg-wmqf-r2vf](https://github.com/vercel/next.js/security/advisories/GHSA-88fg-wmqf-r2vf) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
+- CVE: CVE-2026-154801
+- Severity: High
+- CISA known-exploited: No
+- Summary: Unauthenticated denial of service in Next.js automatic HEAD handling of streaming Route Handlers
+- Package: `next` (npm), direct dependency
+- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 15.5.0, <= 15.5.29
+- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
+- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
+
+### GHSA-8887-pcm3-cj28: next (High)
+<!-- securitybot-id: GHSA-8887-pcm3-cj28|npm|next -->
+- Status: Resolved (verified 2026-12-24 CST: the default branch no longer resolves an affected version; now resolves next 16.5.3)
+- Advisory: [GHSA-8887-pcm3-cj28](https://github.com/vercel/next.js/security/advisories/GHSA-8887-pcm3-cj28) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
+- CVE: CVE-2026-154800
+- Severity: High
+- CISA known-exploited: No
+- Summary: Denial of service in Next.js Image Optimization via crafted TIFF image
+- Package: `next` (npm), direct dependency
+- Affected versions: next >= 15.5.0, <= 15.5.29; next >= 16.0.0, <= 16.5.1
+- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
+- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
+
+### GHSA-7v27-pfr2-q832: next (High)
+<!-- securitybot-id: GHSA-7v27-pfr2-q832|npm|next -->
+- Status: Resolved (verified 2026-12-24 CST: the default branch no longer resolves an affected version; now resolves next 16.5.3)
+- Advisory: [GHSA-7v27-pfr2-q832](https://github.com/vercel/next.js/security/advisories/GHSA-7v27-pfr2-q832) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
+- CVE: CVE-2026-154799
+- Severity: High
+- CISA known-exploited: No
+- Summary: Denial of service in self-hosted Next.js Image Optimization via extreme-aspect-ratio PNG images
+- Package: `next` (npm), direct dependency
+- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 15.5.0, <= 15.5.29
+- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
+- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
+
+### GHSA-v7pf-f7p7-pj9g: next (Moderate)
+<!-- securitybot-id: GHSA-v7pf-f7p7-pj9g|npm|next -->
+- Status: Resolved (verified 2026-12-24 CST: the default branch no longer resolves an affected version; now resolves next 16.5.3)
+- Advisory: [GHSA-v7pf-f7p7-pj9g](https://github.com/vercel/next.js/security/advisories/GHSA-v7pf-f7p7-pj9g) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
+- CVE: CVE-2026-154810
+- Severity: Moderate
+- CISA known-exploited: No
+- Summary: Cross-site scripting via cross-origin link prefetch in Next.js App Router
+- Package: `next` (npm), direct dependency
+- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 15.2.1, <= 15.5.29
+- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
+- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
+
+### GHSA-v3w4-h9c5-whmh: next (Moderate)
+<!-- securitybot-id: GHSA-v3w4-h9c5-whmh|npm|next -->
+- Status: Resolved (verified 2026-12-24 CST: the default branch no longer resolves an affected version; now resolves next 16.5.3)
+- Advisory: [GHSA-v3w4-h9c5-whmh](https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
+- CVE: CVE-2026-154809
+- Severity: Moderate
+- CISA known-exploited: No
+- Summary: Authorization bypass in Next.js middleware (proxy) via duplicate query parameters (Next.js now states Proxy is not an authorization boundary)
+- Package: `next` (npm), direct dependency
+- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 15.5.0, <= 15.5.29
+- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
+- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
+
+### GHSA-ccxq-p9j9-rxm5: next (Moderate)
+<!-- securitybot-id: GHSA-ccxq-p9j9-rxm5|npm|next -->
+- Status: Resolved (verified 2026-12-24 CST: the default branch no longer resolves an affected version; now resolves next 16.5.3)
+- Advisory: [GHSA-ccxq-p9j9-rxm5](https://github.com/vercel/next.js/security/advisories/GHSA-ccxq-p9j9-rxm5) (vendor advisory published 2026-12-15 in the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release); not yet in the global GitHub Advisory Database or OSV)
+- CVE: CVE-2026-154807
+- Severity: Moderate
+- CISA known-exploited: No
+- Summary: Turbopack font fetching trusts compromised certificate authorities
+- Package: `next` (npm), direct dependency
+- Affected versions: next >= 16.0.0, <= 16.5.1; next >= 15.0.0, <= 15.5.29
+- Installed 16.4.5 at `node_modules/next` in `package-lock.json`. Fixed in 16.5.2. Patch: Run `npm install next@16.5.2` (keep `eslint-config-next` on the same version if present). Confirm with `npm ls next`, then run the tests and build.
+- Issue: #26 (https://github.com/timothyryner/marketplace-hub/issues/26)
 
 ### GHSA-mc5p-3gj7-h877: es-toolkit (High)
 <!-- securitybot-id: GHSA-mc5p-3gj7-h877|npm|es-toolkit -->

@@ -6,7 +6,7 @@ This file is maintained automatically by SecurityBot. Each entry is a published 
 
 Last scan: 2026-12-24 (CST). Full scan: every lockfile and pinned Python requirement (including resolved transitive Python packages) checked against OSV.dev, the GitHub Advisory Database, NVD and the CISA KEV catalog (1810 entries).
 
-Open alerts: High 0, Moderate 1. On CISA known-exploited list: 0.
+Open alerts: High 0, Moderate 2. On CISA known-exploited list: 0.
 
 ## Quick fix summary
 
@@ -15,6 +15,7 @@ Lowest version that clears every open advisory for each installed package (upgra
 | Package | Installed | Upgrade to at least | File |
 |---|---|---|---|
 | semver (npm) | 6.3.1, 7.7.4, 7.8.5 | 6.3.2 (6.x copies) / 7.8.6 (7.x copies) | `package-lock.json` |
+| minimatch (npm) | 11.0.10 | 11.0.25 | `package-lock.json` |
 
 ## Open alerts
 
@@ -29,6 +30,18 @@ Lowest version that clears every open advisory for each installed package (upgra
 - Package: `semver` (npm), transitive dependency
 - Affected versions: < 5.7.3; >= 6.0.0, < 6.3.2; >= 7.0.0, < 7.8.6
 - Installed 6.3.1 at `node_modules/semver` (dev); 7.7.4 at `node_modules/@typescript-eslint/typescript-estree/node_modules/semver` and `node_modules/is-bun-module/node_modules/semver` (dev); 7.8.5 at `node_modules/sharp/node_modules/semver`. Fixed in 5.7.3 / 6.3.2 / 7.8.6. Patch: add npm overrides in `package.json`: `"semver@6": "^6.3.2", "semver@7": "^7.8.6"` (merge into any existing `overrides`; keep any existing nested semver overrides), then run `npm install` and confirm with `npm ls semver` that every 6.x copy is >= 6.3.2 and every 7.x copy is >= 7.8.6. Then run the tests and build.
+
+### GHSA-p9q2-3w37-w9wr: minimatch (Moderate)
+<!-- securitybot-id: GHSA-p9q2-3w37-w9wr|npm|minimatch -->
+- Status: Open
+- Advisory: [GHSA-p9q2-3w37-w9wr](https://github.com/isaacs/minimatch/security/advisories/GHSA-p9q2-3w37-w9wr) (upstream maintainer advisory)
+- CVE: CVE-2026-162207
+- Severity: Moderate (CVSS 3.1: 5.9)
+- CISA known-exploited: No
+- Summary: minimatch: superlinear compile-time CPU denial of service in `Minimatch.mergeRows()` when compiling a crafted untrusted glob pattern under default options, which can block the Node.js event loop
+- Package: `minimatch` (npm), transitive dev dependency
+- Affected versions: >= 11.0.0, < 11.0.25
+- Installed 11.0.10 at `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` in `package-lock.json` (dev-only, via `@typescript-eslint/typescript-estree`). The minimatch 3.1.5 copy at `node_modules/minimatch` in `package-lock.json` (dev-only) is outside this range. Fixed in 11.0.25. Patch: in the existing `overrides` object in `package.json`, change the `minimatch` value under `"@typescript-eslint/typescript-estree"` from `"^11.0.8"` to `"^11.0.25"`. Do not add a top-level `minimatch` override that would also rewrite the unaffected 3.1.5 copy. Run `npm install` and confirm with `npm ls minimatch` that every 11.x copy is 11.0.25 or later and the 3.1.5 copy is unchanged. Then run `npm run lint` and `npm run build`.
 
 ## Resolved
 

@@ -6,7 +6,7 @@ This file is maintained automatically by SecurityBot. Each entry is a published 
 
 Last scan: 2026-12-24 (CST). Full scan: every lockfile and pinned Python requirement (including resolved transitive Python packages) checked against OSV.dev, the GitHub Advisory Database, NVD and the CISA KEV catalog (1810 entries).
 
-Open alerts: High 0, Moderate 2. On CISA known-exploited list: 0.
+Open alerts: High 1, Moderate 2. On CISA known-exploited list: 0.
 
 ## Quick fix summary
 
@@ -15,9 +15,22 @@ Lowest version that clears every open advisory for each installed package (upgra
 | Package | Installed | Upgrade to at least | File |
 |---|---|---|---|
 | semver (npm) | 6.3.1, 7.7.4, 7.8.5 | 6.3.2 (6.x copies) / 7.8.6 (7.x copies) | `package-lock.json` |
+| js-yaml (npm) | 4.3.2 (dev-only) | 4.3.3 | `package-lock.json` |
 | minimatch (npm) | 11.0.10 | 11.0.25 | `package-lock.json` |
 
 ## Open alerts
+
+### GHSA-2xrw-5p2q-h55j: js-yaml (High)
+<!-- securitybot-id: GHSA-2xrw-5p2q-h55j|npm|js-yaml -->
+- Status: Open
+- Advisory: [GHSA-2xrw-5p2q-h55j](https://github.com/nodeca/js-yaml/security/advisories/GHSA-2xrw-5p2q-h55j) (upstream maintainer advisory)
+- CVE: CVE-2026-162278
+- Severity: High (CVSS 3.1: 7.5)
+- CISA known-exploited: No
+- Summary: js-yaml: Uncontrolled Resource Consumption
+- Package: `js-yaml` (npm), transitive dev dependency
+- Affected versions: >= 4.0.0, < 4.3.3
+- Installed 4.3.2 at `node_modules/js-yaml` in `package-lock.json` (dev-only, via `@eslint/eslintrc` 3.3.5, which depends on `js-yaml ^4.1.1`). Fixed in 4.3.3. Patch: in `package.json`, merge `"js-yaml": "^4.3.3"` into the existing `overrides` object, keeping all other overrides. Run `npm install` in the repo root and confirm with `npm ls js-yaml` that every copy is 4.3.3 or later (use the 4.x release line; npm's `latest` tag is js-yaml 5.x). Commit `package.json` and `package-lock.json`, then run `npm run lint` and `npm run build` in the repo root.
 
 ### GHSA-rfgr-cjwv-66j6: semver (Moderate)
 <!-- securitybot-id: GHSA-rfgr-cjwv-66j6|npm|semver -->
@@ -31,17 +44,24 @@ Lowest version that clears every open advisory for each installed package (upgra
 - Affected versions: < 5.7.3; >= 6.0.0, < 6.3.2; >= 7.0.0, < 7.8.6
 - Installed 6.3.1 at `node_modules/semver` (dev); 7.7.4 at `node_modules/@typescript-eslint/typescript-estree/node_modules/semver` and `node_modules/is-bun-module/node_modules/semver` (dev); 7.8.5 at `node_modules/sharp/node_modules/semver`. Fixed in 5.7.3 / 6.3.2 / 7.8.6. Patch: add npm overrides in `package.json`: `"semver@6": "^6.3.2", "semver@7": "^7.8.6"` (merge into any existing `overrides`; keep any existing nested semver overrides), then run `npm install` and confirm with `npm ls semver` that every 6.x copy is >= 6.3.2 and every 7.x copy is >= 7.8.6. Then run the tests and build.
 
-### GHSA-p9q2-3w37-w9wr: minimatch (Moderate)
+### minimatch (Moderate): 5 advisories
 <!-- securitybot-id: GHSA-p9q2-3w37-w9wr|npm|minimatch -->
+<!-- securitybot-id: GHSA-69rp-mmxg-f33g|npm|minimatch -->
+<!-- securitybot-id: GHSA-x3pc-7mcg-p4r2|npm|minimatch -->
+<!-- securitybot-id: GHSA-49wm-jrhm-7jr8|npm|minimatch -->
+<!-- securitybot-id: GHSA-2mvf-44v5-7m6v|npm|minimatch -->
 - Status: Open
-- Advisory: [GHSA-p9q2-3w37-w9wr](https://github.com/isaacs/minimatch/security/advisories/GHSA-p9q2-3w37-w9wr) (upstream maintainer advisory)
-- CVE: CVE-2026-162207
+- Advisories (none withdrawn, none on the CISA KEV list):
+  - [GHSA-p9q2-3w37-w9wr](https://github.com/isaacs/minimatch/security/advisories/GHSA-p9q2-3w37-w9wr) CVE-2026-162207 (Moderate, CVSS 3.1 5.9): minimatch: superlinear compile-time CPU denial of service in `Minimatch.mergeRows()` when compiling a crafted untrusted glob pattern under default options, which can block the Node.js event loop. Affected `>= 11.0.0, < 11.0.25`. Fixed in 11.0.25.
+  - [GHSA-69rp-mmxg-f33g](https://github.com/isaacs/minimatch/security/advisories/GHSA-69rp-mmxg-f33g) CVE-2026-162208 (Moderate, CVSS 3.1 5.9): DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns. Affected `>= 11.0.0, <= 11.0.22`. Fixed in 11.0.23. Installed affected copy: minimatch 11.0.10 (`package-lock.json`: `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` (dev-only)).
+  - [GHSA-x3pc-7mcg-p4r2](https://github.com/isaacs/minimatch/security/advisories/GHSA-x3pc-7mcg-p4r2) CVE-2026-162209 (Moderate, CVSS 3.1 5.9): minimatch cache weight ignores optimizationLevel:2 row expansion, retaining about 50 MB per 144-byte pattern and exhausting the Node.js heap. Affected `>= 11.0.8, < 11.0.14`. Fixed in 11.0.14. Installed affected copy: minimatch 11.0.10 (`package-lock.json`: `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` (dev-only)).
+  - [GHSA-49wm-jrhm-7jr8](https://github.com/isaacs/minimatch/security/advisories/GHSA-49wm-jrhm-7jr8) CVE-2026-162211 (Low, CVSS 3.1 3.7): Cache poisoning via `optionsKey()`: `JSON.stringify` maps `null`, `NaN`, and `±Infinity` to the same key for `maxGlobstarRecursion` and `braceExpandMax`. Affected `>= 11.0.3, <= 11.0.11`. Fixed in 11.0.12. Installed affected copy: minimatch 11.0.10 (`package-lock.json`: `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` (dev-only)).
+  - [GHSA-2mvf-44v5-7m6v](https://github.com/isaacs/minimatch/security/advisories/GHSA-2mvf-44v5-7m6v) CVE-2026-162249 (Low, CVSS 3.1 3.7): Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits inherited options that `copyOptions()` passes to the matcher (a residual of GHSA-3924-r96c-gp9w). Affected `>= 11.0.6, <= 11.0.10`. Fixed in 11.0.11. Installed affected copy: minimatch 11.0.10 (`package-lock.json`: `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` (dev-only)).
 - Severity: Moderate (CVSS 3.1: 5.9)
 - CISA known-exploited: No
-- Summary: minimatch: superlinear compile-time CPU denial of service in `Minimatch.mergeRows()` when compiling a crafted untrusted glob pattern under default options, which can block the Node.js event loop
 - Package: `minimatch` (npm), transitive dev dependency
 - Affected versions: >= 11.0.0, < 11.0.25
-- Installed 11.0.10 at `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` in `package-lock.json` (dev-only, via `@typescript-eslint/typescript-estree`). The minimatch 3.1.5 copy at `node_modules/minimatch` in `package-lock.json` (dev-only) is outside this range. Fixed in 11.0.25. Patch: in the existing `overrides` object in `package.json`, change the `minimatch` value under `"@typescript-eslint/typescript-estree"` from `"^11.0.8"` to `"^11.0.25"`. Do not add a top-level `minimatch` override that would also rewrite the unaffected 3.1.5 copy. Run `npm install` and confirm with `npm ls minimatch` that every 11.x copy is 11.0.25 or later and the 3.1.5 copy is unchanged. Then run `npm run lint` and `npm run build`.
+- Installed 11.0.10 at `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` in `package-lock.json` (dev-only, via `@typescript-eslint/typescript-estree`). The minimatch 3.1.5 copy at `node_modules/minimatch` in `package-lock.json` (dev-only) is outside this range. Fixed in 11.0.25. Patch: in the existing `overrides` object in `package.json`, change the `minimatch` value under `"@typescript-eslint/typescript-estree"` from `"^11.0.8"` to `"^11.0.25"`. Do not add a top-level `minimatch` override that would also rewrite the unaffected 3.1.5 copy. Run `npm install` and confirm with `npm ls minimatch` that every 11.x copy is 11.0.25 or later and the 3.1.5 copy is unchanged. Then run `npm run lint` and `npm run build`. Also verify GHSA-69rp-mmxg-f33g / CVE-2026-162208 for the related package `@isaacs/nonrecursive-glob-match`: installed 1.1.0 at `node_modules/@isaacs/nonrecursive-glob-match` in `package-lock.json` (dev-only). That package is affected at `>= 1.0.1, <= 1.1.10` and fixed in 1.1.11. minimatch 11.0.25 requires `@isaacs/nonrecursive-glob-match` `^1.1.13`. After upgrading, run `npm ls @isaacs/nonrecursive-glob-match`; if any copy is still affected, merge an override `"@isaacs/nonrecursive-glob-match": "^1.1.11"` into the existing `overrides` in that directory's `package.json`, run `npm install` again, and rerun the checks. Lowest minimatch version that fixes all 5 advisories in this entry: 11.0.25.
 
 ## Resolved
 

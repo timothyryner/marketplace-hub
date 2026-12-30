@@ -4,9 +4,9 @@ This file is maintained automatically by SecurityBot. Each entry is a published 
 
 **For coding agents:** apply the patch step for each Open entry, run the tests, and commit the lockfile change. Don't edit this file by hand; SecurityBot marks entries Resolved once the repo no longer resolves an affected version.
 
-Last scan: 2026-12-24 (CST). Full scan: every lockfile and pinned Python requirement (including resolved transitive Python packages) checked against OSV.dev, the GitHub Advisory Database, NVD and the CISA KEV catalog (1810 entries).
+Last scan: 2026-12-30 (CST). Full scan: every lockfile and pinned Python requirement (including resolved transitive Python packages) checked against OSV.dev, the GitHub Advisory Database, NVD and the CISA KEV catalog (1810 entries).
 
-Open alerts: High 0, Moderate 2. On CISA known-exploited list: 0.
+Open alerts: High 1, Moderate 2. On CISA known-exploited list: 0.
 
 ## Quick fix summary
 
@@ -16,6 +16,7 @@ Lowest version that clears every open advisory for each installed package (upgra
 |---|---|---|---|
 | semver (npm) | 6.3.1, 7.7.4, 7.8.5 | 6.3.2 (6.x copies) / 7.8.6 (7.x copies) | `package-lock.json` |
 | minimatch (npm) | 11.0.10 | 11.0.25 | `package-lock.json` |
+| ws (npm) | 8.23.1 | 8.23.2 | `package-lock.json` |
 
 ## Open alerts
 
@@ -49,6 +50,21 @@ Lowest version that clears every open advisory for each installed package (upgra
 - Package: `minimatch` (npm), transitive dev dependency
 - Affected versions: >= 11.0.0, < 11.0.25
 - Installed 11.0.10 at `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` in `package-lock.json` (dev-only, via `@typescript-eslint/typescript-estree`). The minimatch 3.1.5 copy at `node_modules/minimatch` in `package-lock.json` (dev-only) is outside this range. Fixed in 11.0.25. Patch: in the existing `overrides` object in `package.json`, change the `minimatch` value under `"@typescript-eslint/typescript-estree"` from `"^11.0.8"` to `"^11.0.25"`. Do not add a top-level `minimatch` override that would also rewrite the unaffected 3.1.5 copy. Run `npm install` and confirm with `npm ls minimatch` that every 11.x copy is 11.0.25 or later and the 3.1.5 copy is unchanged. Then run `npm run lint` and `npm run build`. Also verify GHSA-69rp-mmxg-f33g / CVE-2026-162208 for the related package `@isaacs/nonrecursive-glob-match`: installed 1.1.0 at `node_modules/@isaacs/nonrecursive-glob-match` in `package-lock.json` (dev-only). That package is affected at `>= 1.0.1, <= 1.1.10` and fixed in 1.1.11. minimatch 11.0.25 requires `@isaacs/nonrecursive-glob-match` `^1.1.13`. After upgrading, run `npm ls @isaacs/nonrecursive-glob-match`; if any copy is still affected, merge an override `"@isaacs/nonrecursive-glob-match": "^1.1.11"` into the existing `overrides` in that directory's `package.json`, run `npm install` again, and rerun the checks. Lowest minimatch version that fixes all 5 advisories in this entry: 11.0.25.
+
+### ws (High): 2 advisories
+<!-- securitybot-id: GHSA-w7p6-25gg-jppr|npm|ws -->
+<!-- securitybot-id: GHSA-rx28-c24h-x234|npm|ws -->
+- Status: Open
+- Advisories (published 2026-12-30; none withdrawn, none on the CISA KEV list):
+  - [GHSA-w7p6-25gg-jppr](https://github.com/advisories/GHSA-w7p6-25gg-jppr) CVE-2026-162252 (High, CVSS 3.1 7.5): ws: DoS via uncaught TypeError when parsing WebSocket frames. A peer can crash the process with properly timed frames. Affected `>= 8.0.0, < 8.23.2` (fixed in 8.23.2) and `>= 7.0.0, < 7.5.15` (fixed in 7.5.15); also `>= 6.0.0, < 6.2.8` and `>= 5.0.0, < 5.2.9`.
+  - [GHSA-rx28-c24h-x234](https://github.com/advisories/GHSA-rx28-c24h-x234) CVE-2026-162253 (High, CVSS 3.1 7.5): ws: Memory exhaustion DoS via retained backing buffers. A peer can send an incomplete fragmented message that makes the other peer retain large backing buffers until memory is exhausted. Affected `>= 8.0.0, < 8.23.2` (fixed in 8.23.2) and `>= 7.0.0, < 7.5.15` (fixed in 7.5.15); also `< 5.2.9` and `>= 6.0.0, < 6.2.8`.
+- Severity: High (CVSS 3.1: 7.5)
+- CISA known-exploited: No
+- Package: `ws` (npm), transitive dependency
+- Affected versions: >= 8.0.0, < 8.23.2
+- Installed: 8.23.1 at `node_modules/ws` in `package-lock.json` (not dev-only, via `@supabase/realtime-js`, which depends on `ws ^8.18.2`). Fixed in 8.23.2. Patch: in `package.json`, change the existing top-level override `"ws": "^8.23.0"` to `"ws": "^8.23.2"` (keep all other overrides). Every ws copy in this repo is 8.x, so a single 8.x override is safe. Run `npm install` and confirm with `npm ls ws` that every ws copy is 8.23.2 or later (8.23.4 is the current 8.x release and is fine). Then run the tests and build.
+- Tracking issue: [#30](https://github.com/timothyryner/marketplace-hub/issues/30)
+
 
 ## Resolved
 

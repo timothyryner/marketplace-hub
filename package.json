@@ -33,6 +33,7 @@
     "eslint-plugin-react-hooks": "7.0.1",
     "cross-spawn": "^7.1.0",
     "ws": "^8.23.0",
+    "js-yaml": "^4.3.3",
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.8"
     }

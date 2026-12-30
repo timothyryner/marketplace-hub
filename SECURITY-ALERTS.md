@@ -6,7 +6,7 @@ This file is maintained automatically by SecurityBot. Each entry is a published 
 
 Last scan: 2026-12-24 (CST). Full scan: every lockfile and pinned Python requirement (including resolved transitive Python packages) checked against OSV.dev, the GitHub Advisory Database, NVD and the CISA KEV catalog (1810 entries).
 
-Open alerts: High 1, Moderate 2. On CISA known-exploited list: 0.
+Open alerts: High 0, Moderate 2. On CISA known-exploited list: 0.
 
 ## Quick fix summary
 
@@ -15,22 +15,9 @@ Lowest version that clears every open advisory for each installed package (upgra
 | Package | Installed | Upgrade to at least | File |
 |---|---|---|---|
 | semver (npm) | 6.3.1, 7.7.4, 7.8.5 | 6.3.2 (6.x copies) / 7.8.6 (7.x copies) | `package-lock.json` |
-| js-yaml (npm) | 4.3.2 (dev-only) | 4.3.3 | `package-lock.json` |
 | minimatch (npm) | 11.0.10 | 11.0.25 | `package-lock.json` |
 
 ## Open alerts
-
-### GHSA-2xrw-5p2q-h55j: js-yaml (High)
-<!-- securitybot-id: GHSA-2xrw-5p2q-h55j|npm|js-yaml -->
-- Status: Open
-- Advisory: [GHSA-2xrw-5p2q-h55j](https://github.com/nodeca/js-yaml/security/advisories/GHSA-2xrw-5p2q-h55j) (upstream maintainer advisory)
-- CVE: CVE-2026-162278
-- Severity: High (CVSS 3.1: 7.5)
-- CISA known-exploited: No
-- Summary: js-yaml: Uncontrolled Resource Consumption
-- Package: `js-yaml` (npm), transitive dev dependency
-- Affected versions: >= 4.0.0, < 4.3.3
-- Installed 4.3.2 at `node_modules/js-yaml` in `package-lock.json` (dev-only, via `@eslint/eslintrc` 3.3.5, which depends on `js-yaml ^4.1.1`). Fixed in 4.3.3. Patch: in `package.json`, merge `"js-yaml": "^4.3.3"` into the existing `overrides` object, keeping all other overrides. Run `npm install` in the repo root and confirm with `npm ls js-yaml` that every copy is 4.3.3 or later (use the 4.x release line; npm's `latest` tag is js-yaml 5.x). Commit `package.json` and `package-lock.json`, then run `npm run lint` and `npm run build` in the repo root.
 
 ### GHSA-rfgr-cjwv-66j6: semver (Moderate)
 <!-- securitybot-id: GHSA-rfgr-cjwv-66j6|npm|semver -->
@@ -64,6 +51,18 @@ Lowest version that clears every open advisory for each installed package (upgra
 - Installed 11.0.10 at `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` in `package-lock.json` (dev-only, via `@typescript-eslint/typescript-estree`). The minimatch 3.1.5 copy at `node_modules/minimatch` in `package-lock.json` (dev-only) is outside this range. Fixed in 11.0.25. Patch: in the existing `overrides` object in `package.json`, change the `minimatch` value under `"@typescript-eslint/typescript-estree"` from `"^11.0.8"` to `"^11.0.25"`. Do not add a top-level `minimatch` override that would also rewrite the unaffected 3.1.5 copy. Run `npm install` and confirm with `npm ls minimatch` that every 11.x copy is 11.0.25 or later and the 3.1.5 copy is unchanged. Then run `npm run lint` and `npm run build`. Also verify GHSA-69rp-mmxg-f33g / CVE-2026-162208 for the related package `@isaacs/nonrecursive-glob-match`: installed 1.1.0 at `node_modules/@isaacs/nonrecursive-glob-match` in `package-lock.json` (dev-only). That package is affected at `>= 1.0.1, <= 1.1.10` and fixed in 1.1.11. minimatch 11.0.25 requires `@isaacs/nonrecursive-glob-match` `^1.1.13`. After upgrading, run `npm ls @isaacs/nonrecursive-glob-match`; if any copy is still affected, merge an override `"@isaacs/nonrecursive-glob-match": "^1.1.11"` into the existing `overrides` in that directory's `package.json`, run `npm install` again, and rerun the checks. Lowest minimatch version that fixes all 5 advisories in this entry: 11.0.25.
 
 ## Resolved
+
+### GHSA-2xrw-5p2q-h55j: js-yaml (High)
+<!-- securitybot-id: GHSA-2xrw-5p2q-h55j|npm|js-yaml -->
+- Status: Resolved (verified 2026-12-29 CST: the default branch now resolves js-yaml 4.3.3; fixed in [PR #29](https://github.com/timothyryner/marketplace-hub/pull/29), merge commit 0eb31775a5cf7fe4e997ebeb0936da943be35a61)
+- Advisory: [GHSA-2xrw-5p2q-h55j](https://github.com/nodeca/js-yaml/security/advisories/GHSA-2xrw-5p2q-h55j) (upstream maintainer advisory)
+- CVE: CVE-2026-162278
+- Severity: High (CVSS 3.1: 7.5)
+- CISA known-exploited: No
+- Summary: js-yaml: Uncontrolled Resource Consumption
+- Package: `js-yaml` (npm), transitive dev dependency
+- Affected versions: >= 4.0.0, < 4.3.3
+- Installed 4.3.2 at `node_modules/js-yaml` in `package-lock.json` (dev-only, via `@eslint/eslintrc` 3.3.5, which depends on `js-yaml ^4.1.1`). Fixed in 4.3.3. Patch: in `package.json`, merge `"js-yaml": "^4.3.3"` into the existing `overrides` object, keeping all other overrides. Run `npm install` in the repo root and confirm with `npm ls js-yaml` that every copy is 4.3.3 or later (use the 4.x release line; npm's `latest` tag is js-yaml 5.x). Commit `package.json` and `package-lock.json`, then run `npm run lint` and `npm run build` in the repo root.
 
 ### GHSA-4f2j-f7g9-g3gf: next (High)
 <!-- securitybot-id: GHSA-4f2j-f7g9-g3gf|npm|next -->

@@ -6,7 +6,7 @@ This file is maintained automatically by SecurityBot. Each entry is a published 
 
 Last scan: 2026-12-30 (CST). Full scan: every lockfile and pinned Python requirement (including resolved transitive Python packages) checked against OSV.dev, the GitHub Advisory Database, NVD and the CISA KEV catalog (1810 entries).
 
-Open alerts: High 1, Moderate 2. On CISA known-exploited list: 0.
+Open alerts: High 1, Moderate 3, Low 1. On CISA known-exploited list: 0.
 
 ## Quick fix summary
 
@@ -15,7 +15,7 @@ Lowest version that clears every open advisory for each installed package (upgra
 | Package | Installed | Upgrade to at least | File |
 |---|---|---|---|
 | semver (npm) | 6.3.1, 7.7.4, 7.8.5 | 6.3.2 (6.x copies) / 7.8.6 (7.x copies) | `package-lock.json` |
-| minimatch (npm) | 11.0.10 | 11.0.25 | `package-lock.json` |
+| minimatch (npm) | 11.0.10 | 11.0.33 | `package-lock.json` |
 | ws (npm) | 8.23.1 | 8.23.4 | `package-lock.json` |
 
 ## Open alerts
@@ -70,6 +70,17 @@ Lowest version that clears every open advisory for each installed package (upgra
 - Tracking issue: [#30](https://github.com/timothyryner/marketplace-hub/issues/30)
 - Open pull request: [#31](https://github.com/timothyryner/marketplace-hub/pull/31) upgrades ws to 8.23.4.
 
+
+### minimatch: newer vendor advisories
+<!-- securitybot-id: GHSA-j45f-28x4-x885|npm|minimatch -->
+<!-- securitybot-id: GHSA-58cg-cf7x-xrp8|npm|minimatch -->
+- Status: Open
+- Advisories: published on isaacs/minimatch, not yet in the global GitHub Advisory Database or OSV. None on the CISA KEV list.
+  - [GHSA-j45f-28x4-x885](https://github.com/isaacs/minimatch/security/advisories/GHSA-j45f-28x4-x885) (Low, published 2026-12-29): quadratic pattern-compile time in minimatch 11.x. Affected >= 11.0.0, <= 11.0.30. Fixed in 11.0.31.
+  - [GHSA-58cg-cf7x-xrp8](https://github.com/isaacs/minimatch/security/advisories/GHSA-58cg-cf7x-xrp8) (Moderate, published 2026-12-31): magic pattern plus unclosed [ remains quadratic. Affected >= 11.0.0, <= 11.0.31. Fixed in 11.0.33.
+- Severity: Moderate
+- CISA known-exploited: No
+- Installed minimatch 11.0.10 under @typescript-eslint/typescript-estree. Patch: in package.json, change the existing nested override so that copy resolves to 11.0.33 or later, keeping all other overrides. Do not add a top-level minimatch override that rewrites the unaffected 3.1.5 copy. Run npm install and confirm with npm ls minimatch that every 11.x copy is 11.0.33 or later and the 3.1.5 copy is unchanged. Then run the tests and build.
 
 ## Resolved
 
